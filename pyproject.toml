@@ -20,6 +20,7 @@ norecursedirs = ["_bad_examples", ".*", "__pycache__", "node_modules"]
 addopts = "-q -p no:cacheprovider --strict-markers -m 'not known_bug'"
 markers = [
     "req(*ids): правила из specs/requirements.md, которые проверяет тест",
+    "negative: негативные сценарии с некорректными входными данными",
     "known_bug: тест на известный баг сервиса - красный, пока баг не исправят (make test-bugs)",
 ]
 filterwarnings = ["ignore::DeprecationWarning"]

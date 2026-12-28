@@ -99,6 +99,18 @@ make trace                        какие правила покрыты те�
 
 Попробуй: открой проект в агенте и попроси "напиши UI-тест на BS-4: поиск по части названия". Агент подхватит скилл `create-test`, напишет тест через Page Object, а хук прогонит линтер после записи файла.
 
+### Запрет commit/push в OpenCode V2
+
+Локальный плагин [.opencode/plugins/guard-git/index.js](.opencode/plugins/guard-git/index.js)
+автоматически загружается OpenCode V2. Он блокирует `git commit` и `git push`,
+включая `git commit --dry-run`, через `tool.execute.before` и `shell.create.before`
+(регистрация через `ctx.tool.hook` и `ctx.shell.hook`). После добавления выполните `/reload`.
+
+Как и для Claude Code, разрешение задает только человек: `ALLOW_GIT_WRITE=1`
+в окружении процесса сервера OpenCode. Присваивание внутри shell-команды не дает
+разрешения. Без него commit/push выполняйте самостоятельно.
+
+
 ## Текст для агента - это долг
 
 Все, что можно проверить кодом, проверяет код: в `tests/AGENTS.md` остались только пять суждений, которые линтер проверить не может. Остальное - 14 правил `tools/lint_tests.py`.
